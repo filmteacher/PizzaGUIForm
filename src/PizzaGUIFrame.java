@@ -4,187 +4,207 @@ import javax.swing.border.TitledBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
-public class ControlDemoFrame extends JFrame
+
+/*
+/ Adapted from ControlDemo sample code by Tom Wulf
+/ @author Matt Bennett
+*/
+
+public class PizzaGUIFrame extends JFrame
 {
     JPanel mainPnl;
+    JPanel crustAndSizePnl;
     JPanel radioPnl;
     JPanel checkPnl;
     JPanel comboPnl;
+    JPanel orderPnl;
     JPanel controlPnl;
 
-    JComboBox homeCB;
+    JRadioButton thinRB;
+    JRadioButton regularRB;
+    JRadioButton deepDishRB;
 
-    JCheckBox gopherCB;
-    JCheckBox monsterToeCB;
-    JCheckBox shadeCB;
-    JCheckBox bloodCB;
-    JCheckBox heartCB;
-    JCheckBox brainsCB;
-    JCheckBox fangsCB;
-    JCheckBox tearsCB;
+    JComboBox sizeCB;
 
-    JRadioButton smallRB;
-    JRadioButton mediumRB;
-    JRadioButton largeRB;
-    JRadioButton superRB;
+    JCheckBox cottonCandyCB;
+    JCheckBox candyCornCB;
+    JCheckBox oreosCB;
+    JCheckBox goobersCB;
+    JCheckBox raisinetsCB;
+    JCheckBox funDipCB;
 
+    JTextArea orderArea;
+
+    JButton orderBtn;
+    JButton clearBtn;
     JButton quitBtn;
-    JButton displayChoicesBtn;
+    
+    String order="";
 
-    public ControlDemoFrame()
+    public PizzaGUIFrame()
     {
         mainPnl = new JPanel();
         mainPnl.setLayout(new GridLayout(4,1));
 
+        crustAndSizePnl = new JPanel();
+        crustAndSizePnl.setLayout(new GridLayout(1,2));
+
         createRadioPanel();
-        mainPnl.add(radioPnl);
+        crustAndSizePnl.add(radioPnl);
+        radioPnl.setBackground(Color.PINK);
+
+        createComboPanel();
+        crustAndSizePnl.add(comboPnl);
+        comboPnl.setBackground(Color.PINK);
+
+        mainPnl.add(crustAndSizePnl);
 
         createCheckPanel();
         mainPnl.add(checkPnl);
+        checkPnl.setBackground(Color.CYAN);
 
-        createComboPanel();
-        mainPnl.add(comboPnl);
+        createOrderPanel();
+        mainPnl.add(orderPnl);
+        orderPnl.setBackground(Color.ORANGE);
 
         createControlPanel();
         mainPnl.add(controlPnl);
+        controlPnl.setBackground(Color.GREEN);
 
         add(mainPnl);
+        setTitle("Order Your Candy Pizza Here!");
         setSize(500, 600);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setVisible(true);
     }
 
-    private void createComboPanel()
-    {
-       comboPnl = new JPanel();
-       comboPnl.setBorder(new TitledBorder(new EtchedBorder(),"Home"));
-
-        homeCB = new JComboBox();
-        homeCB.addItem("Narnia");
-        homeCB.addItem("Barsoom");
-        homeCB.addItem("Asgard");
-        homeCB.addItem("Midgard");
-        homeCB.addItem("Jotunheim");
-        comboPnl.add(homeCB);
-
-
-    }
-
     private void createRadioPanel()
     {
         radioPnl = new JPanel();
-        radioPnl.setLayout(new GridLayout(1, 4));
-        radioPnl.setBorder(new TitledBorder(new EtchedBorder(),"Radio Buttons"));
+        radioPnl.setLayout(new GridLayout(3, 1));
+        radioPnl.setBorder(new TitledBorder(new EtchedBorder(),"Candy Pizza Crust"));
 
+        thinRB  = new JRadioButton("Thin");
+        regularRB = new JRadioButton("Regular");
+        deepDishRB  = new JRadioButton("Deep-dish");
 
-        smallRB  = new JRadioButton("Small");
-        mediumRB = new JRadioButton("Medium");
-        largeRB  = new JRadioButton("Large");
-        superRB  = new JRadioButton("Super");
+        radioPnl.add(thinRB);
+        radioPnl.add(regularRB);
+        radioPnl.add(deepDishRB);
 
-        radioPnl.add(smallRB);
-        radioPnl.add(mediumRB);
-        radioPnl.add(largeRB);
-        radioPnl.add(superRB);
-
-        mediumRB.setSelected(true);
+        regularRB.setSelected(true);
 
         ButtonGroup group = new ButtonGroup();
-        group.add(smallRB);
-        group.add(mediumRB);
-        group.add(largeRB);
-        group.add(superRB);
+        group.add(thinRB);
+        group.add(regularRB);
+        group.add(deepDishRB);
+    }
 
+    private void createComboPanel()
+    {
+       comboPnl = new JPanel();
+       comboPnl.setBorder(new TitledBorder(new EtchedBorder(),"Candy Pizza Size"));
 
+        sizeCB = new JComboBox();
+        sizeCB.addItem("Small");
+        sizeCB.addItem("Medium");
+        sizeCB.addItem("Large");
+        sizeCB.addItem("Super");
+        comboPnl.add(sizeCB);
     }
 
     private void createCheckPanel()
     {
         checkPnl = new JPanel();
         checkPnl.setLayout(new GridLayout(2,4));
-        checkPnl.setBorder(new TitledBorder(new EtchedBorder(),"Checkboxes"));
+        checkPnl.setBorder(new TitledBorder(new EtchedBorder(),"Candy Pizza Toppings"));
 
-        gopherCB = new JCheckBox("Gopher Guts");
-        monsterToeCB = new JCheckBox("Monster Toes");
-        shadeCB = new JCheckBox("Ghost Shade");
-        bloodCB = new JCheckBox("Bitter Blood");
-        heartCB = new JCheckBox("Tell Tale Heart");
-        fangsCB = new JCheckBox("Vampire Fangs");
-        brainsCB = new JCheckBox("Zombie Brains");
-        tearsCB = new JCheckBox("Clown Tears");
+        cottonCandyCB = new JCheckBox("Cotton Candy");
+        candyCornCB = new JCheckBox("Candy Corn");
+        oreosCB = new JCheckBox("Oreos");
+        goobersCB = new JCheckBox("Goobers");
+        raisinetsCB = new JCheckBox("Raisinets");
+        funDipCB = new JCheckBox("Fun Dip");
 
-        checkPnl.add(gopherCB);
-        checkPnl.add(monsterToeCB);
-        checkPnl.add(shadeCB);
-        checkPnl.add(bloodCB);
-        checkPnl.add(heartCB);
-        checkPnl.add(fangsCB);
-        checkPnl.add(brainsCB);
-        checkPnl.add(tearsCB);
-
+        checkPnl.add(cottonCandyCB);
+        checkPnl.add(candyCornCB);
+        checkPnl.add(oreosCB);
+        checkPnl.add(goobersCB);
+        checkPnl.add(raisinetsCB);
+        checkPnl.add(funDipCB);
     }
 
+    private void createOrderPanel() {
+        orderPnl = new JPanel();
+        orderPnl.setBorder(new TitledBorder(new EtchedBorder(), "Your Order"));
 
-    private void createControlPanel()
+        orderArea = new JTextArea();
+        orderArea.setEditable(false);
+    }
+
+        private void createControlPanel()
     {
         controlPnl = new JPanel();
         controlPnl.setBorder(new TitledBorder(new EtchedBorder(),"Controls"));
 
-        displayChoicesBtn = new JButton("Display Choices");
-        displayChoicesBtn.addActionListener(
+        orderBtn = new JButton("Place Order");
+        orderBtn.addActionListener(
                 (ActionEvent ae) ->
                 {
-                    // Generate a result string and then display it with a Message Diaplog
-                    String res ="Form Details\n";
-                    // get the size choice
-                    res += "Crust size: ";
-                    if(smallRB.isSelected())
-                        res += "Small\n";
-                    else if(mediumRB.isSelected())
-                        res += "Medium\n";
-                    else if(largeRB.isSelected())
-                        res += "Large\n";
-                    else if(superRB.isSelected())
-                        res += "Super\n";
-                    // get the items
-                    res += "With these gourmet toppings:\n";
+                    // Generate a result string and then display it with a Message Dialog
+                    order ="Form Details\n";
+                    // get the crust type
+                    order += "Candy Pizza Crust Type: ";
+                    if(thinRB.isSelected())
+                        order += "Thin\n";
+                    else if(regularRB.isSelected())
+                        order += "Regular\n";
+                    else if(deepDishRB.isSelected())
+                        order += "Deep-dish\n";
 
-                    if (gopherCB.isSelected())
-                        res += "\tGopher Guts\n";
+                    // get the size
+                    order += "Candy Pizza Size: ";
+                    order += (String) sizeCB.getSelectedItem();
+                    order += "\n";
+                    
+                    // get the toppings
+                    order += "With these Candy Toppings:\n";
+                    if (cottonCandyCB.isSelected())
+                        order += "\tCotton Candy\n";
 
-                    if (monsterToeCB.isSelected())
-                        res += "\tMonster Toes\n";
+                    if (candyCornCB.isSelected())
+                        order += "\tCandy Corn\n";
 
-                    if (shadeCB.isSelected())
-                        res += "\tGhost Shade\n";
+                    if (oreosCB.isSelected())
+                        order += "\tOreos\n";
 
-                    if (bloodCB.isSelected())
-                        res += "\tBitter Blood\n";
+                    if (goobersCB.isSelected())
+                        order += "\tGoobers\n";
 
-                    if (fangsCB.isSelected())
-                        res += "\tVampire Fangs\n";
+                    if (raisinetsCB.isSelected())
+                        order += "\tRaisinets\n";
 
-                    if (brainsCB.isSelected())
-                        res += "\tZombie Brains\n";
+                    if (funDipCB.isSelected())
+                        order += "\tFun Dip\n";
+                    
+                    JOptionPane.showMessageDialog(mainPnl,order);
+                }
+        );
 
-                    if (tearsCB.isSelected())
-                        res += "\tClown Tears\n";
+        clearBtn = new JButton("Clear Order");
+        clearBtn.addActionListener(
+                (ActionEvent ae) ->
+                {
+                    orderArea.setText("");
 
-                    res += "To be delivered to: ";
-
-                    res += (String) homeCB.getSelectedItem();
-
-                    res += "\n";
-                    // get the home
-                    JOptionPane.showMessageDialog(mainPnl,res);
                 }
         );
 
         quitBtn = new JButton("Quit!");
         quitBtn.addActionListener((ActionEvent ae) -> System.exit(0));
 
-        controlPnl.add(displayChoicesBtn);
+        controlPnl.add(orderBtn);
+        controlPnl.add(clearBtn);
         controlPnl.add(quitBtn);
-
     }
 }
