@@ -41,6 +41,13 @@ public class PizzaGUIFrame extends JFrame
     JButton quitBtn;
     
     String order="";
+    String size="";
+    double sizeCost = 0;
+    final double TOPPINGCOST = 1.00;
+    double subTotal = 0;
+    final double TAX = .07;
+    double subTax = 0;
+    double Total = 0;
 
     public PizzaGUIFrame()
     {
@@ -69,7 +76,7 @@ public class PizzaGUIFrame extends JFrame
         createOrderPanel();
         mainPnl.add(orderPnl);
         orderPnl.setBackground(Color.ORANGE);
-        orderPnl.setPreferredSize(new Dimension(450, 250));
+        orderPnl.setPreferredSize(new Dimension(450, 320));
 
         createControlPanel();
         mainPnl.add(controlPnl);
@@ -78,7 +85,7 @@ public class PizzaGUIFrame extends JFrame
 
         add(mainPnl);
         setTitle("Order Your Candy Pizza Here!");
-        setSize(480, 650);
+        setSize(480, 720);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setVisible(true);
     }
@@ -93,7 +100,7 @@ public class PizzaGUIFrame extends JFrame
         thinRB.setFont(new Font("Verdana", Font.PLAIN, 14));
         regularRB = new JRadioButton("Regular");
         regularRB.setFont(new Font("Verdana", Font.PLAIN, 14));
-        deepDishRB  = new JRadioButton("Deep-dish");
+        deepDishRB  = new JRadioButton("Deep-Dish");
         deepDishRB.setFont(new Font("Verdana", Font.PLAIN, 14));
 
         radioPnl.add(thinRB);
@@ -153,7 +160,7 @@ public class PizzaGUIFrame extends JFrame
         orderPnl = new JPanel();
         orderPnl.setBorder(new TitledBorder(new EtchedBorder(), "Your Order"));
 
-        orderArea = new JTextArea(11, 30);
+        orderArea = new JTextArea(15, 30);
         orderArea.setFont(new Font("Verdana", Font.PLAIN, 14));
         orderArea.setEditable(false);
 
@@ -170,42 +177,90 @@ public class PizzaGUIFrame extends JFrame
         orderBtn.addActionListener(
                 (ActionEvent ae) ->
                 {
-                    // Generate a result string and then display it with a Message Dialog
                     order ="Your Order Details:\n";
-                    // get the crust type
-                    order += "Candy Pizza Crust Type: ";
+                    order += "=====================================\n";
+
+                    // Size
+                    size = (String) sizeCB.getSelectedItem();
+                    order += size +", ";
+
+                    switch (size) {
+                        case "Small":
+                            sizeCost = 8.00;
+                            break;
+                        case "Medium":
+                            sizeCost = 12.00;
+                            break;
+                        case "Large":
+                            sizeCost = 16.00;
+                            break;
+                        case "Super":
+                            sizeCost = 20.00;
+                            break;
+                    }
+
+                    // Crust
                     if(thinRB.isSelected())
-                        order += "Thin\n";
+                    {
+                        order += "Thin Candy Pizza:\t";
+                    }
                     else if(regularRB.isSelected())
-                        order += "Regular\n";
+                    {
+                        order += "Regular Candy Pizza: \t";
+                    }
                     else if(deepDishRB.isSelected())
-                        order += "Deep-dish\n";
+                    {
+                        order += "Deep-Dish Candy Pizza: \t";
+                    }
 
-                    // get the size
-                    order += "Candy Pizza Size: ";
-                    order += (String) sizeCB.getSelectedItem();
-                    order += "\n";
-                    
-                    // get the toppings
-                    order += "With these Candy Toppings:\n";
+                    order += "$" + String.format("%.2f", sizeCost) + "\n";
+                    subTotal += sizeCost;
+
+                    // Ingredients
+                    order += "Ingredients:";
                     if (cottonCandyCB.isSelected())
-                        order += "\tCotton Candy\n";
-
+                    {
+                        order += "\tCotton Candy:\t\t$" + String.format("%.2f", TOPPINGCOST) + "\n";
+                        subTotal += TOPPINGCOST;
+                    }
                     if (candyCornCB.isSelected())
-                        order += "\tCandy Corn\n";
-
+                    {
+                        order += "\tCandy Corn:\t\t$" + String.format("%.2f", TOPPINGCOST) + "\n";
+                        subTotal += TOPPINGCOST;
+                    }
                     if (oreosCB.isSelected())
-                        order += "\tOreos\n";
-
+                    {
+                        order += "\tOreos:\t\t$" + String.format("%.2f", TOPPINGCOST) + "\n";
+                        subTotal += TOPPINGCOST;
+                    }
                     if (goobersCB.isSelected())
-                        order += "\tGoobers\n";
-
+                    {
+                        order += "\tGoobers:\t\t$" + String.format("%.2f", TOPPINGCOST) + "\n";
+                        subTotal += TOPPINGCOST;
+                    }
                     if (raisinetsCB.isSelected())
-                        order += "\tRaisinets\n";
+                    {
+                        order += "\tRaisinets:\t\t$" + String.format("%.2f", TOPPINGCOST) + "\n";
+                        subTotal += TOPPINGCOST;
+                    }
 
                     if (funDipCB.isSelected())
-                        order += "\tFun Dip\n";
-                    
+                    {
+                        order += "\tFun Dip:\t\t$" + String.format("%.2f", TOPPINGCOST) + "\n";
+                        subTotal += TOPPINGCOST;
+                    }
+
+                    // Totals
+                    order += "Sub-total:\t\t\t$" + String.format("%.2f", subTotal) + "\n";
+
+                    subTax = subTotal * TAX;
+                    order += "Tax:\t\t\t$" + String.format("%.2f", subTax) + "\n";
+                    order += "--------------------------------------------------------------------\n";
+
+                    Total = subTotal + subTax;
+                    order += "Total:\t\t\t$" + String.format("%.2f", Total) + "\n";
+                    order += "=====================================\n";
+
                     orderArea.setText(order);
                 }
         );
