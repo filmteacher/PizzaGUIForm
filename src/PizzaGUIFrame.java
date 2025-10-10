@@ -34,6 +34,7 @@ public class PizzaGUIFrame extends JFrame
     JCheckBox funDipCB;
 
     JTextArea orderArea;
+    JScrollPane scroller;
 
     JButton orderBtn;
     JButton clearBtn;
@@ -44,10 +45,11 @@ public class PizzaGUIFrame extends JFrame
     public PizzaGUIFrame()
     {
         mainPnl = new JPanel();
-        mainPnl.setLayout(new GridLayout(4,1));
+        mainPnl.setLayout(new FlowLayout());
 
         crustAndSizePnl = new JPanel();
         crustAndSizePnl.setLayout(new GridLayout(1,2));
+        crustAndSizePnl.setPreferredSize(new Dimension(450, 150));
 
         createRadioPanel();
         crustAndSizePnl.add(radioPnl);
@@ -62,18 +64,21 @@ public class PizzaGUIFrame extends JFrame
         createCheckPanel();
         mainPnl.add(checkPnl);
         checkPnl.setBackground(Color.CYAN);
+        checkPnl.setPreferredSize(new Dimension(450, 100));
 
         createOrderPanel();
         mainPnl.add(orderPnl);
         orderPnl.setBackground(Color.ORANGE);
+        orderPnl.setPreferredSize(new Dimension(450, 250));
 
         createControlPanel();
         mainPnl.add(controlPnl);
         controlPnl.setBackground(Color.GREEN);
+        controlPnl.setPreferredSize(new Dimension(450, 80));
 
         add(mainPnl);
         setTitle("Order Your Candy Pizza Here!");
-        setSize(500, 600);
+        setSize(480, 650);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setVisible(true);
     }
@@ -85,8 +90,11 @@ public class PizzaGUIFrame extends JFrame
         radioPnl.setBorder(new TitledBorder(new EtchedBorder(),"Candy Pizza Crust"));
 
         thinRB  = new JRadioButton("Thin");
+        thinRB.setFont(new Font("Verdana", Font.PLAIN, 14));
         regularRB = new JRadioButton("Regular");
+        regularRB.setFont(new Font("Verdana", Font.PLAIN, 14));
         deepDishRB  = new JRadioButton("Deep-dish");
+        deepDishRB.setFont(new Font("Verdana", Font.PLAIN, 14));
 
         radioPnl.add(thinRB);
         radioPnl.add(regularRB);
@@ -106,6 +114,7 @@ public class PizzaGUIFrame extends JFrame
        comboPnl.setBorder(new TitledBorder(new EtchedBorder(),"Candy Pizza Size"));
 
         sizeCB = new JComboBox();
+        sizeCB.setFont(new Font("Verdana", Font.PLAIN, 14));
         sizeCB.addItem("Small");
         sizeCB.addItem("Medium");
         sizeCB.addItem("Large");
@@ -120,11 +129,17 @@ public class PizzaGUIFrame extends JFrame
         checkPnl.setBorder(new TitledBorder(new EtchedBorder(),"Candy Pizza Toppings"));
 
         cottonCandyCB = new JCheckBox("Cotton Candy");
+        cottonCandyCB.setFont(new Font("Verdana", Font.PLAIN, 14));
         candyCornCB = new JCheckBox("Candy Corn");
+        candyCornCB.setFont(new Font("Verdana", Font.PLAIN, 14));
         oreosCB = new JCheckBox("Oreos");
+        oreosCB.setFont(new Font("Verdana", Font.PLAIN, 14));
         goobersCB = new JCheckBox("Goobers");
+        goobersCB.setFont(new Font("Verdana", Font.PLAIN, 14));
         raisinetsCB = new JCheckBox("Raisinets");
+        raisinetsCB.setFont(new Font("Verdana", Font.PLAIN, 14));
         funDipCB = new JCheckBox("Fun Dip");
+        funDipCB.setFont(new Font("Verdana", Font.PLAIN, 14));
 
         checkPnl.add(cottonCandyCB);
         checkPnl.add(candyCornCB);
@@ -138,8 +153,12 @@ public class PizzaGUIFrame extends JFrame
         orderPnl = new JPanel();
         orderPnl.setBorder(new TitledBorder(new EtchedBorder(), "Your Order"));
 
-        orderArea = new JTextArea();
+        orderArea = new JTextArea(11, 30);
+        orderArea.setFont(new Font("Verdana", Font.PLAIN, 14));
         orderArea.setEditable(false);
+
+        scroller = new JScrollPane(orderArea);
+        orderPnl.add(scroller);
     }
 
         private void createControlPanel()
@@ -152,7 +171,7 @@ public class PizzaGUIFrame extends JFrame
                 (ActionEvent ae) ->
                 {
                     // Generate a result string and then display it with a Message Dialog
-                    order ="Form Details\n";
+                    order ="Your Order Details:\n";
                     // get the crust type
                     order += "Candy Pizza Crust Type: ";
                     if(thinRB.isSelected())
@@ -187,7 +206,7 @@ public class PizzaGUIFrame extends JFrame
                     if (funDipCB.isSelected())
                         order += "\tFun Dip\n";
                     
-                    JOptionPane.showMessageDialog(mainPnl,order);
+                    orderArea.setText(order);
                 }
         );
 
@@ -195,8 +214,15 @@ public class PizzaGUIFrame extends JFrame
         clearBtn.addActionListener(
                 (ActionEvent ae) ->
                 {
+                    regularRB.setSelected(true);
+                    sizeCB.setSelectedItem("Small");
+                    cottonCandyCB.setSelected(false);
+                    candyCornCB.setSelected(false);
+                    oreosCB.setSelected(false);
+                    goobersCB.setSelected(false);
+                    raisinetsCB.setSelected(false);
+                    funDipCB.setSelected(false);
                     orderArea.setText("");
-
                 }
         );
 
