@@ -39,9 +39,12 @@ public class PizzaGUIFrame extends JFrame
     JButton orderBtn;
     JButton clearBtn;
     JButton quitBtn;
-    
-    String order="";
-    String size="";
+
+    JFrame frame = new JFrame();
+
+    String order = "";
+    String size = "";
+    boolean atLeastOne = false;
     double sizeCost = 0;
     final double TOPPINGCOST = 1.00;
     double subTotal = 0;
@@ -202,15 +205,15 @@ public class PizzaGUIFrame extends JFrame
                     // Crust
                     if(thinRB.isSelected())
                     {
-                        order += "Thin Candy Pizza:\t";
+                        order += "Thin Candy Pizza:\t\t";
                     }
                     else if(regularRB.isSelected())
                     {
-                        order += "Regular Candy Pizza: \t";
+                        order += "Regular Candy Pizza:\t\t";
                     }
                     else if(deepDishRB.isSelected())
                     {
-                        order += "Deep-Dish Candy Pizza: \t";
+                        order += "Deep-Dish Pizza:\t\t";
                     }
 
                     order += "$" + String.format("%.2f", sizeCost) + "\n";
@@ -222,32 +225,46 @@ public class PizzaGUIFrame extends JFrame
                     {
                         order += "\tCotton Candy:\t\t$" + String.format("%.2f", TOPPINGCOST) + "\n";
                         subTotal += TOPPINGCOST;
+                        atLeastOne = true;
                     }
                     if (candyCornCB.isSelected())
                     {
                         order += "\tCandy Corn:\t\t$" + String.format("%.2f", TOPPINGCOST) + "\n";
                         subTotal += TOPPINGCOST;
+                        atLeastOne = true;
                     }
                     if (oreosCB.isSelected())
                     {
                         order += "\tOreos:\t\t$" + String.format("%.2f", TOPPINGCOST) + "\n";
                         subTotal += TOPPINGCOST;
+                        atLeastOne = true;
                     }
                     if (goobersCB.isSelected())
                     {
                         order += "\tGoobers:\t\t$" + String.format("%.2f", TOPPINGCOST) + "\n";
                         subTotal += TOPPINGCOST;
+                        atLeastOne = true;
                     }
                     if (raisinetsCB.isSelected())
                     {
                         order += "\tRaisinets:\t\t$" + String.format("%.2f", TOPPINGCOST) + "\n";
                         subTotal += TOPPINGCOST;
+                        atLeastOne = true;
                     }
-
                     if (funDipCB.isSelected())
                     {
                         order += "\tFun Dip:\t\t$" + String.format("%.2f", TOPPINGCOST) + "\n";
                         subTotal += TOPPINGCOST;
+                        atLeastOne = true;
+                    }
+
+                    if (atLeastOne == false)
+                    {
+                        frame = new JFrame("Topping Error!");
+                        JOptionPane.showMessageDialog(frame, "You must choose at least one topping.");
+                        order = "";
+                        subTotal = 0;
+                        return;
                     }
 
                     // Totals
@@ -262,13 +279,10 @@ public class PizzaGUIFrame extends JFrame
                     order += "=====================================\n";
 
                     orderArea.setText(order);
-                }
-        );
-
-        clearBtn = new JButton("Clear Order");
-        clearBtn.addActionListener(
-                (ActionEvent ae) ->
-                {
+                    order = "";
+                    subTotal = 0;
+                    subTax = 0;
+                    Total = 0;
                     regularRB.setSelected(true);
                     sizeCB.setSelectedItem("Small");
                     cottonCandyCB.setSelected(false);
@@ -277,13 +291,47 @@ public class PizzaGUIFrame extends JFrame
                     goobersCB.setSelected(false);
                     raisinetsCB.setSelected(false);
                     funDipCB.setSelected(false);
+                    atLeastOne = false;
+                }
+        );
+
+        clearBtn = new JButton("Clear Order");
+        clearBtn.addActionListener(
+                (ActionEvent ae) ->
+                {
+                    order = "";
+                    subTotal = 0;
+                    subTax = 0;
+                    Total = 0;
+                    regularRB.setSelected(true);
+                    sizeCB.setSelectedItem("Small");
+                    cottonCandyCB.setSelected(false);
+                    candyCornCB.setSelected(false);
+                    oreosCB.setSelected(false);
+                    goobersCB.setSelected(false);
+                    raisinetsCB.setSelected(false);
+                    funDipCB.setSelected(false);
+                    atLeastOne = false;
                     orderArea.setText("");
                 }
         );
 
         quitBtn = new JButton("Quit!");
-        quitBtn.addActionListener((ActionEvent ae) -> System.exit(0));
+        quitBtn.addActionListener((ActionEvent ae) ->
+        {
+            frame = new JFrame("Confirmation");
 
+            int result = JOptionPane.showConfirmDialog(frame, "Are you sure you want to quit?", "Confirm", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+            if (result == JOptionPane.YES_OPTION)
+            {
+                System.exit(0);
+            }
+            else
+            {
+                frame.dispose();
+            }
+        });
         controlPnl.add(orderBtn);
         controlPnl.add(clearBtn);
         controlPnl.add(quitBtn);
